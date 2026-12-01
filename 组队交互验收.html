@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数智求解挑战赛 · 组队交互验收</title>
+<style>
+:root{color-scheme:dark;background:#090e18;color:#e7edf7;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:44px 24px 64px}h1{font-size:clamp(25px,4vw,38px);margin:0}
+h2{font-size:21px;margin:32px 0 12px}p{margin:7px 0;color:#adc0d6}a{color:#a5c8ff}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #a5c8ff;outline-offset:3px}
+a.btn,button{display:inline-flex;align-items:center;min-height:34px;border:1px solid #2b4265;border-radius:4px;padding:4px 10px;text-decoration:none;background:#121e30;color:#dceaff;font:inherit;cursor:pointer}
+a.btn-primary{background:#155bdb;border-color:#6083ff;color:#fff}.intro,.examples{padding:14px 16px;border:1px solid #263650;border-radius:6px;background:#111b2d}
+.intro{margin-top:18px}.intro a{margin-top:6px}.examples{margin:12px 0}.examples summary{cursor:pointer}
+.checklist{list-style:none;margin:0;padding:0;border:1px solid #283c57;border-radius:6px}
+.checklist>li{padding:13px 15px;border-bottom:1px solid #243751}.checklist>li:last-child{border-bottom:0}
+.item-head,.checklist-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.item-head label{display:flex;gap:8px;align-items:center;font-weight:650}.item-head input{accent-color:#438cff;width:15px;height:15px;margin:0}
+.checklist p{margin:6px 0 0}.checklist p strong{color:#dde9fa}.foot-links{display:flex;gap:8px 18px;flex-wrap:wrap}
+.branches{margin-top:9px}.branches summary{color:#a5c8ff;cursor:pointer;width:fit-content}.branches[open] summary{margin-bottom:8px}
+.branches ul{margin:0;padding-left:22px;color:#adc0d6}.branches li+li{margin-top:8px}
+@media (max-width:620px){main{padding:25px 15px 42px}.item-head{align-items:baseline}}
+</style>
+</head>
+<body><main>
+<h1>组队交互验收</h1>
+<p>按 01–03 走完主流程。需要补测时再展开分支和异常检查。想重跑可点演示页顶部的「重置本场景」。</p>
+<div class="intro">
+  <strong>汇报时只走第 02 条。</strong>
+  <p>两队待审 → 队长确认通过一队 → 一条「已加入」，另一条「已拒绝（系统自动处理）」。</p>
+</div>
+
+<h2>验收流程</h2>
+<div class="checklist-toolbar"><p id="progress" aria-live="polite">已验收 0 / 4 项</p><button type="button" id="clear">清除勾选</button></div>
+<ol class="checklist">
+<li>
+  <div class="item-head"><label><input type="checkbox" value="apply">01　申请入队</label><a class="btn" href="./index.html?team-demo=ready#/track/0#teams">打开队伍列表</a></div>
+  <p>点「成员信息」查看队员 → 点「申请加入」并确认 → 队名出现「已申请」，按钮变成不可重复点击的「待审核」。</p>
+  <details class="branches"><summary>补测：未报名、取消和满员</summary><ul>
+    <li><a href="./index.html?team-demo=blank#/track/0#teams">未报名</a>：申请后跳到报名页；填完须核对手机号、邮箱和个人简介，确认保存后才返回原队伍的确认弹窗。</li>
+    <li><a href="./index.html?team-demo=ready#/track/0#try-join">取消申请</a>：取消后状态不变，可以再次申请；弹窗不显示联系方式。</li>
+    <li>第一行点「成员信息」：只显示队员，每人姓名前有图标；入队前姓名显示为「王*行」这类格式。技术专家是蓝色，行业专家是金黄色。第三行已满员，仍可看成员信息，但不能申请。</li>
+  </ul></details>
+</li>
+<li>
+  <div class="item-head"><label><input type="checkbox" value="review">02　审核与组队结果</label><a class="btn btn-primary" href="./index.html?team-demo=walkthrough#/manage#applications">打开三步汇报演示</a></div>
+  <p>两队「待审核」→ 切到队长视角确认通过一队 → 回到「我的申请」，「已加入」置顶，另一队显示「已拒绝」，原因是系统检测到已加入其他队伍。</p>
+  <details class="branches"><summary>补测：拒绝和审批满员</summary><ul>
+    <li><a href="./index.html?team-demo=created#/manage#created">队长申请表</a>：从 3 / 5 人开始，先打开「通过」弹窗，查看最多可接纳 4 名队员和剩余名额。取消时申请仍待审；确认通过两条后不能再通过第三条，第三条仍可确认拒绝。</li>
+    <li>两名通过的人出现在「队伍成员」；<a href="./index.html?team-demo=created#/manage#applications">队长的「我的申请」</a>只显示自己发出的申请。</li>
+  </ul></details>
+</li>
+<li>
+  <div class="item-head"><label><input type="checkbox" value="membership">03　入队后管理</label><a class="btn" href="./index.html?team-demo=joined#/manage#members">打开已入队场景</a></div>
+  <p>在「队伍成员」查看队长的手机和邮箱，也可在这里申请退出。队长同意后，「我的申请」显示「已退出」，原队伍的联系方式不可再看。</p>
+  <details class="branches"><summary>补测：联系方式、拒绝退出和移除</summary><ul>
+    <li><a href="./index.html?team-demo=pending#/manage#members">待审核时</a>和公开队伍详情都不显示联系方式。正式入队后，队员可查看同队成员的简介和已共享的联系方式。</li>
+    <li>在<a href="./index.html?team-demo=joined#/manage#members">队伍成员</a>页申请退出后，按钮显示「退出待审核」。点「我创建的」切到队长视角。先拒绝，确认仍在队内；再申请并同意，确认已退出。</li>
+    <li><a href="./index.html?team-demo=created#/manage#members">队长移除队员</a>：取消时名单不变；确认后队员从表中消失，仍停留在成员页。移除刚审核通过的队员，对应申请变为「已移除」，成员也不再能看原队联系方式。</li>
+  </ul></details>
+</li>
+<li>
+  <div class="item-head"><label><input type="checkbox" value="exceptions">04　异常检查</label></div>
+  <details class="branches"><summary>展开：创建与入队冲突、截止锁定</summary><ul>
+    <li><a href="./index.html?team-demo=pending#/apply#applyForm">有待审申请时创建队伍</a>：取消确认，申请保持待审；确认创建，待审申请自动关闭。反向验证：重置后在创建确认前用另一个标签<a href="./index.html?team-demo=pending#/manage#created" target="_blank" rel="noopener">先通过一队</a>，再确认创建，应提示已入队、不能创建。</li>
+    <li><a href="./index.html?team-demo=created&amp;team-lock=1#/manage#created">截止后队长视角</a>：审核和移除不可用。<a href="./index.html?team-demo=ready&amp;team-lock=1#/track/0#teams">截止后的队伍列表</a>不允许申请；<a href="./index.html?team-demo=joined&amp;team-lock=1#/manage#members">截止后的队伍成员</a>页不允许退出。</li>
+  </ul></details>
+</li>
+</ol>
+<details class="examples"><summary>报名表可用的示例数据</summary><p>姓名：程思齐；单位：复旦大学；手机号：13000000000；邮箱：signup@example.test；职业：研发工程师；个人简介：负责数值实验；技能标签：算法；创建队伍名称：星云验证队。</p></details>
+<p>演示使用浏览器本地数据和模拟身份。上线前需确认：未入队账号拿不到完整姓名和联系方式；退出或移除后立即收回查看权限；多人同时抢最后一个名额时只允许一个通过；系统自动拒绝与队长主动拒绝的通知有明确区分。</p>
+</main>
+<script>
+(() => {
+ const key='math-team-checklist-v2', boxes=[...document.querySelectorAll('.checklist input')], status=document.getElementById('progress');
+ const groups={apply:['listing','registered','signup'],review:['parallel','captain'],membership:['contact','exit','remove'],exceptions:['create','deadline']};
+ let saved=[];
+ try {
+   const current=localStorage.getItem(key);
+   if(current!==null)saved=JSON.parse(current);
+   else{
+     const old=JSON.parse(localStorage.getItem('math-team-checklist-v1')||'[]');
+     if(Array.isArray(old))saved=Object.keys(groups).filter(group=>groups[group].every(item=>old.includes(item)));
+   }
+ }catch{}
+ for(const box of boxes)box.checked=Array.isArray(saved)&&saved.includes(box.value);
+ function update(){
+   const completed=boxes.filter(box=>box.checked).map(box=>box.value);
+   status.textContent='已验收 '+completed.length+' / '+boxes.length+' 项';
+   try{localStorage.setItem(key,JSON.stringify(completed));}catch{}
+ }
+ for(const box of boxes)box.addEventListener('change',update);
+ document.getElementById('clear').onclick=()=>{for(const box of boxes)box.checked=false;update()};
+ update();
+})();
+</script></body></html>
