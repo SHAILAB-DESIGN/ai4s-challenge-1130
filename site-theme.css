@@ -1,0 +1,585 @@
+/* 钴蓝用于主操作，冰蓝用于暗底文字和曲面高光。旧页面在多个样式表和模板里分别指定了
+   !important，集中在同一层覆盖这些视觉属性，避免依赖路由或加载顺序。 */
+@layer site-theme {
+  :root {
+    --night:#050811;
+    --accent:#79adff;
+    --accent-hover:#a1cbff;
+    --action:#285fea;
+    --action-hover:#1c50d8;
+    --on-action:#fff;
+    --accent-soft:#9ec9ff;
+    --accent-dim:#397fff1c;
+    --accent-line:#488cff68;
+    --panel:#0c1423;
+    --raised:#141f35;
+    --silver:#ecf0f5;
+    --edge:#293e60;
+    --edge-lit:#467de3;
+    --paper:var(--night) !important;
+    --paper-warm:var(--raised) !important;
+    --paper-cool:var(--panel) !important;
+    --ink:#f2f4f8 !important;
+    --ink-soft:#bdc6d3 !important;
+    --ink-mute:#9aa8ba !important;
+    --ink-faint:#8b99ac !important;
+    --rule:#243553 !important;
+    --rule-soft:#192439 !important;
+    --vermilion:var(--accent) !important;
+    --vermilion-soft:#649aff !important;
+    --vermilion-bg:var(--accent-dim) !important;
+    --vermilion-deep:var(--accent-soft) !important;
+    --ai-tint:var(--panel) !important;
+    --ai-tint-rule:var(--edge) !important;
+    --shadow-focus:0 0 0 3px #4585ff38 !important;
+    --ref-card-navy:#0c1018 !important;
+    --ref-card-glow:#112f62 !important;
+    --ref-card-rule:var(--rule) !important;
+    --ref-prize-ink:var(--silver) !important;
+    --ref-resource-surface:var(--panel) !important;
+    --home-card-surface:#101115 !important;
+    --home-visual-background:linear-gradient(155deg,#16171b,var(--home-card-surface) 74%) !important;
+    --home-card-edge:#36383e;
+    --home-card-hover:#898e98;
+  }
+  body { background:var(--night) !important; }
+  ::selection { color:white !important; background:#184ab8 !important; }
+  .topbar,.td-pagetabs,#manageTabs {
+    background:rgba(5,9,18,.96) !important;
+    border-color:var(--rule) !important;
+    box-shadow:none !important;
+  }
+  .nav-link,.td-ptab,.td-tab,.td-subtab,.tab,.toc-link {
+    color:var(--ink-soft) !important;
+    text-shadow:none !important;
+  }
+  :is(.nav-link,.td-ptab,.td-tab,.td-subtab,.tab,.toc-link):is(.active,.on,[aria-selected="true"],:hover) {
+    color:#fff !important;
+  }
+  .nav-link.active {
+    color:var(--accent) !important;
+    box-shadow:inset 0 -2px var(--accent) !important;
+  }
+  :is(.td-ptab,.td-tab,.tab):is(.active,.on,[aria-selected="true"]) {
+    color:var(--accent) !important;
+    border-bottom-color:var(--accent) !important;
+  }
+  .section-hero,.eyebrow,.expert-group-title,.td-mod-title { text-shadow:none !important; }
+  .section-desc,.page-title-note,.pc-desc,.ic-desc,.td-prose,.lb-sub {
+    color:var(--ink-soft) !important;
+  }
+  footer { background:#06080d !important; border-color:var(--rule) !important; }
+
+  /* 首屏只用线条本身的密度造型，底色和按钮使用平涂。 */
+  .hero-full.hero-wave { background:#080b10 !important; }
+  .hero-wave .hero-veil { background:none !important; }
+  /* 四条数学旁注分别对应图论、风场、矩阵运算与黑洞，留出中间的阅读区。 */
+  .wave-note {
+    position:absolute;
+    color:#aac5e9;
+    font-size:clamp(16px,1.26vw,22px);
+    opacity:var(--note-alpha,.35);
+  }
+  .note-graph { top:15%; left:13%; --period:14s; --offset:-2s; }
+  .note-matrix { top:11%; right:17%; --period:17s; --offset:-10s; --note-alpha:.29; }
+  .note-wind { top:37%; left:7%; --period:18s; --offset:-11s; --note-alpha:.24; }
+  .note-orbit { top:23%; right:9%; --period:15s; --offset:-5s; --note-alpha:.3; }
+  @keyframes note-drift {
+    0%,100% { transform:translate3d(-6px,8px,0); opacity:calc(var(--note-alpha,.35) * .68); }
+    50% { transform:translate3d(6px,-10px,0); opacity:var(--note-alpha,.35); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .wave-note { animation:note-drift var(--period) ease-in-out var(--offset) infinite paused; }
+    .hero-wave.in-view .wave-note { animation-play-state:running; }
+  }
+  @media (max-width:1000px), (max-height:700px) {
+    .note-wind,.note-orbit { display:none; }
+    .note-graph { left:6%; top:9%; }
+    .note-matrix { right:6%; top:7%; }
+  }
+  @media (max-width:600px) {
+    .wave-note { font-size:14px; }
+    .note-graph { top:7%; left:8%; }
+    .note-matrix { top:15%; right:8%; }
+  }
+  @media (max-width:600px) and (max-height:700px) {
+    .note-matrix { display:none; }
+  }
+  .hero-wave .hero-status .hero-sep { background:#525968 !important; }
+  .hero-wave .hero-mega .hm-top {
+    color:#d0d4de !important;
+    -webkit-text-fill-color:currentColor !important;
+  }
+  /* 让主题蓝按字宽移动，首尾都停在相同的冷白色。 */
+  .hero-wave .hm-bottom {
+    --title-ink:#edf4ff;
+    color:var(--title-ink);
+    -webkit-text-fill-color:currentColor;
+    width:fit-content;
+    margin-inline:auto !important;
+  }
+  @keyframes title-spectrum {
+    0% { background-position:100% 50%; animation-timing-function:cubic-bezier(.28,.3,.55,.9); }
+    39% { background-position:59% 50%; animation-timing-function:linear; }
+    55% { background-position:52% 50%; animation-timing-function:cubic-bezier(.45,.16,.72,.75); }
+    100% { background-position:0% 50%; }
+  }
+  @supports (background-clip:text) or (-webkit-background-clip:text) {
+    @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+      .hero-wave .hm-bottom.is-sweeping {
+        background-image:linear-gradient(97deg,
+          var(--title-ink) 39%, var(--accent-soft) 43%, var(--accent) 47%,
+          #608df8 51%, var(--accent) 54%, #badbff 57%, var(--title-ink) 61%);
+        background-size:250% 100%;
+        background-repeat:no-repeat;
+        -webkit-background-clip:text;
+        background-clip:text;
+        -webkit-text-fill-color:transparent;
+        animation:title-spectrum 2.65s both;
+      }
+    }
+  }
+  .btn.btn-light {
+    background:#e6e9ef !important;
+    border-color:transparent !important;
+    color:#10151d !important;
+  }
+  .btn.btn-light:is(:hover,:focus-visible) { background:#fff !important; }
+  .btn.btn-light:active { background:#cfd7e2 !important; }
+  /* 主操作用钴蓝实底。重复出现的行内操作用半透明底和细描边。 */
+  :is(.btn,.pc-btn,.mcta-btn,.cfm-ok,.cfm-cancel,.claim-goto,.pay-code-btn) {
+    box-shadow:none !important;
+    text-shadow:none !important;
+    border-radius:4px !important;
+  }
+  .btn:not(.btn-primary,.btn-light,.btn-danger,.team-remove,.hero-actions .btn,:disabled),.pc-btn,.cfm-cancel,
+  .pay-code-btn,.sf-act:not(.sf-del),.state-tag {
+    color:var(--silver) !important;
+    border-color:#526073 !important;
+    background:#ffffff05 !important;
+  }
+  :is(.team-list,.team-manage-panel) .btn-primary:enabled {
+    background:#132f61 !important;
+    border-color:var(--edge-lit) !important;
+    color:var(--accent-soft) !important;
+  }
+  :is(.btn,.pc-btn,.cfm-cancel,.pay-code-btn,.sf-act,.state-tag):not(:disabled,.btn-light,.btn-danger,.team-remove,.sf-del,.hero-actions .btn,.state-tag.on):hover {
+    background:var(--accent-dim) !important;
+    border-color:var(--accent) !important;
+    color:#fff !important;
+  }
+  :is(.btn-primary,.claim-goto,.cfm-ok:not(.cfm-ok-danger),.mw-rtab.on,.state-tag.on):not(:disabled,.team-list button,.team-manage-panel button) {
+    background:var(--action) !important;
+    border-color:#5788ff !important;
+    color:var(--on-action) !important;
+  }
+  :is(.btn-primary,.claim-goto,.cfm-ok:not(.cfm-ok-danger)):not(:disabled,.team-list button,.team-manage-panel button):hover {
+    background:var(--action-hover) !important;
+    color:var(--on-action) !important;
+  }
+  .pc-btn,.pay-code-btn {
+    color:var(--accent) !important;
+    border-color:var(--accent-line) !important;
+    background:var(--accent-dim) !important;
+  }
+  .pc-btn:hover {
+    background:#183a77 !important;
+    border-color:var(--accent) !important;
+  }
+  :is(.btn,.pc-btn,.pay-code-btn,.claim-goto):disabled {
+    background:var(--raised) !important;
+    color:var(--ink-mute) !important;
+    border-color:var(--rule) !important;
+  }
+  .cfm-ok-danger {
+    background:#5e3138 !important;
+    border-color:#ae6770 !important;
+    color:white !important;
+  }
+  .cfm-ok-danger:hover { background:#783940 !important; }
+  .sf-del:hover,.team-remove:enabled:hover { color:var(--error-deep) !important; }
+  #sectionNav .section-nav-link:focus-visible {
+    outline-offset:-3px !important;
+    box-shadow:none !important;
+  }
+  :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+    outline:2px solid var(--accent-hover) !important;
+    outline-offset:3px !important;
+  }
+  .card,.form-block,.claim-box,.card-info,.card-emphasis,.insight,.pay-card,.pay-progress,
+  .incentive-grid,.res-card,.team-demo-card,.team-hero,.submit-acct,
+  .team-application-result:not(.team-created-empty),.team-confirm-roster,.team-confirm-summary,.sub-files,.sub-tree,
+  .sa-user,.sa-track,.td-ds,.td-codewrap,.course-card {
+    background:var(--panel) !important;
+    border-color:var(--rule) !important;
+    border-radius:8px !important;
+    box-shadow:none !important;
+  }
+  :is(.res-card,.plat-card,.track-card-dark,.apply-track):is(:hover,:focus-within) {
+    border-color:var(--edge-lit) !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
+
+  /* 深底分章节，赛事介绍和赛道共用一段连续背景。 */
+  .page[data-route="home"] > .section::before { content:none !important; }
+  #about { background:linear-gradient(var(--night),#080a10) !important; }
+  #tracks { background:linear-gradient(#080a10,#080d18) !important; }
+  #schedule { background:linear-gradient(105deg,#14171c,#0f1520) !important; }
+  #recap { background:#131820 !important; }
+  #awards { background:#080b12 !important; }
+  #more-incentives { background:linear-gradient(125deg,#111927,#0c1321 72%) !important; }
+  #experts,#faq,#orgs { background:#090b0f !important; }
+  #about .about-frame { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; }
+  #about .about-text p { font-size:var(--home-body) !important; color:var(--ink-soft) !important; line-height:1.8 !important; }
+  #about .about-text p:first-child { color:var(--ink) !important; }
+  #more-incentives .plat-card {
+    background:var(--home-visual-background) !important;
+    border-color:var(--home-card-edge) !important;
+    border-top-color:#484a50 !important;
+    border-radius:8px !important;
+    box-shadow:none !important;
+  }
+  #about .about-frame::after { background:none !important; }
+  #orgs .card {
+    background:var(--home-card-surface) !important;
+    border-color:#2e3035 !important;
+  }
+  /* 赛道卡片和对应详情共用同一组蓝色。 */
+  :is(#trackGrid,#trackDetail) [data-track-index="0"] { --track-tone:54 106 219; --track-ink:#92bbff; }
+  :is(#trackGrid,#trackDetail) [data-track-index="1"] { --track-tone:53 139 187; --track-ink:#99d8fa; }
+  :is(#trackGrid,#trackDetail) [data-track-index="2"] { --track-tone:88 128 175; --track-ink:#b1cdf2; }
+  :is(#trackGrid,#trackDetail) [data-track-index="3"] { --track-tone:101 88 201; --track-ink:#b7b6ff; }
+  #trackGrid .track-card-dark {
+    background:radial-gradient(ellipse 74% 83% at 89% 0%,rgb(var(--track-tone) / .34),transparent),
+      linear-gradient(158deg,#859acc14,transparent 78%),#12151b !important;
+    border:none !important;
+    border-radius:8px !important;
+    box-shadow:none !important;
+  }
+  :is(#trackGrid,#trackDetail) :is(.tcd-index,.tcd-category,.tcd-subtitle) { color:var(--track-ink) !important; }
+  :is(#trackGrid,#trackDetail) .tcd-category { background:rgb(var(--track-tone) / .17) !important; }
+  #trackGrid .tcd-footer { border-color:#ffffff14 !important; }
+  #trackGrid .tcd-tags { color:#acb0b8 !important; }
+  #trackGrid .tcd-tags span+span::before { color:#656871 !important; }
+  #trackGrid .tcd-desc,.expert-affiliation,.res-card p,.mcta-sub,.pay-card-sub {
+    color:var(--ink-soft) !important;
+  }
+  #more-incentives .plat-card { transition:border-color .24s ease; }
+  @media (hover:hover) {
+    #trackGrid .track-card-dark:hover { background-color:#1a1f28 !important; }
+  }
+  #more-incentives .plat-card:is(:hover,:focus-within) { border-color:var(--home-card-hover) !important; }
+  #more-incentives .plat-card {
+    background:linear-gradient(175deg,#1b202c,#13161d 73%) !important;
+    border-color:#ffffff16 !important;
+    border-top-color:#ffffff2e !important;
+  }
+  #more-incentives .plat-visual { background:none !important; }
+  #more-incentives .plat-visual img { filter:saturate(.76); }
+  /* 资源入口沿用卡片正文的左右边距，整行可点击。 */
+  #more-incentives .plat-card > .pc-btn {
+    align-self:stretch !important;
+    justify-content:space-between;
+    background:transparent !important;
+    border:0 !important;
+    border-top:1px solid #ffffff21 !important;
+    border-radius:0 !important;
+    margin:auto 24px 10px !important;
+    min-height:50px;
+    padding:0 !important;
+    font-size:var(--home-caption) !important;
+    color:#e4e6ec !important;
+  }
+  #more-incentives .pc-btn svg { width:17px !important; height:17px !important; stroke-width:1.6 !important; color:#b8c1cf; }
+  #more-incentives .pc-btn[target="_blank"] svg { transform:rotate(-45deg); }
+  #more-incentives .pc-btn:is(:hover,:focus-visible),
+  #more-incentives .pc-btn:is(:hover,:focus-visible) svg { color:var(--accent-hover) !important; }
+  .schedule-signup:hover,.faq-q:hover span,.faq-q[aria-expanded="true"] .faq-chevron { color:var(--accent) !important; }
+  #awards .incentive-grid {
+    border:0 !important;
+    background:transparent !important;
+  }
+  #awards .incentive-card {
+    background:transparent !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  #awards .incentive-card + .incentive-card {
+    border-left:1px solid #ffffff21 !important;
+  }
+  @media (max-width:760px) {
+    #awards .incentive-card + .incentive-card {
+      border-left:0 !important;
+      border-top:1px solid #ffffff21 !important;
+    }
+  }
+  #awards .ic-badge {
+    background:none !important;
+    box-shadow:none !important;
+    border:none !important;
+  }
+  #awards .ic-badge svg { stroke:var(--accent-soft) !important; stroke-width:1.55; }
+  .td-mod-eyebrow,.team-join-notice,.res-card .label {
+    color:var(--accent) !important;
+  }
+  .ssh-bar,.ih-mark {
+    background:var(--accent) !important;
+    box-shadow:none !important;
+  }
+  .res-card::before,.ih-line {
+    background:linear-gradient(90deg,transparent,#548eff64,transparent) !important;
+  }
+  #home-cta { background:radial-gradient(ellipse at 50% 120%,#103479,transparent 75%),var(--night) !important; }
+  #home-cta::before { background:radial-gradient(ellipse at center,#050811db,transparent 74%) !important; }
+  .home-cta-grid { opacity:.7 !important; }
+
+  /* 赛道、报名、组队与工作台。审核结果和异常提示仍用各自的状态色。 */
+  .td-hero-dark,.td-hero-dark .td-hero-bg {
+    background:radial-gradient(ellipse 39% 100% at 75% 50%,#101f40,transparent 98%),#080b10 !important;
+  }
+  /* 赛道正文、组队与榜单共享首页的石墨底和银蓝色图标。 */
+  #trackDetail,#managePage {
+    --panel:#111318;
+    --raised:#1b1e25;
+    --rule:#2c3039;
+    --rule-soft:#232731;
+    --edge:var(--home-card-edge);
+    --paper-cool:#191c23;
+    --paper-warm:#1b1e25;
+    background:#090b0f;
+    min-height:100vh;
+  }
+  #trackDetail .td-hero-bg {
+    background:radial-gradient(ellipse 48% 124% at 78% 45%,rgb(var(--track-tone) / .21),transparent),
+      linear-gradient(115deg,#171a21,#0f1219) !important;
+  }
+  #trackDetail .td-hero-scrim {
+    background:linear-gradient(90deg,#090b10cc,transparent 78%) !important;
+  }
+  #trackDetail .td-pagetabs,#managePage .td-pagetabs {
+    background:#090b0ff2 !important;
+    border-color:var(--rule) !important;
+  }
+  #trackDetail .td-mod-ico,#trackDetail .td-ds-name svg,
+  #trackDetail .lb-empty-ico,#trackDetail .team-member-icon,#trackDetail .team-name-label svg {
+    color:var(--accent-soft) !important;
+    stroke:currentColor !important;
+  }
+  #trackDetail .td-mod + .td-mod { border-top:1px solid var(--rule-soft); }
+  #trackDetail .td-tabwrap { background:var(--panel) !important; border-color:var(--edge) !important; }
+  #trackDetail .td-tabwrap::before { content:none !important; }
+  #trackDetail .lb-table tr:is(:hover,.team-row-open) td,
+  #trackDetail .td-table tr:hover td { background:#1b212b !important; }
+  #trackDetail :is(.lb-rank,.lb-deadline,.team-identity) {
+    background:#1d222b !important;
+    border-color:#383f4b !important;
+    color:#c6d1e2 !important;
+  }
+  #trackDetail .team-identity--technical {
+    background:var(--accent-dim) !important;
+    border-color:var(--accent-line) !important;
+    color:var(--accent-soft) !important;
+  }
+  #trackDetail .team-actions .btn-primary:enabled {
+    color:white !important;
+    background:var(--action) !important;
+    border-color:var(--edge-lit) !important;
+  }
+  #trackDetail .team-actions .btn-primary:enabled:hover { background:var(--action-hover) !important; }
+  #trackDetail .team-actions .btn:disabled {
+    background:var(--raised) !important;
+    border-color:var(--edge) !important;
+    color:var(--ink-mute) !important;
+  }
+  /* 我的参赛：和赛道详情共用石墨灰底，蓝色只标识导航和操作状态。 */
+  #managePage .td-hero-bg {
+    background:radial-gradient(ellipse 42% 115% at 76% 50%,#19294a,transparent 95%),
+      linear-gradient(110deg,#15181f,#0e1118) !important;
+  }
+  #managePage .td-hero-scrim { background:linear-gradient(90deg,#090b108c,transparent 78%) !important; }
+  #managePage .manage-hero { border-color:var(--rule-soft); }
+  #managePage .manage-cta { color:var(--ink); border-color:#ffffff26; }
+  #managePage .mcta-btn,#managePage .btn-primary:enabled:not(.btn-danger),#managePage a.btn-primary {
+    color:#10151d !important;
+    background:#e6e9ef !important;
+    border:1px solid transparent !important;
+    box-shadow:none !important;
+    text-decoration:none;
+  }
+  #managePage a.manage-cta:hover .mcta-btn,#managePage .mcta-btn:hover,
+  #managePage .btn-primary:enabled:not(.btn-danger):hover,#managePage a.btn-primary:hover {
+    background:#fff !important;
+  }
+  #managePage :is(.sa-dot,.state-tag,.sf-dl) {
+    border:none !important;
+    color:var(--ink-mute) !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  #managePage :is(.sa-dot,.state-tag,.sf-dl):hover {
+    background:#ffffff0e !important;
+    color:white !important;
+  }
+  #managePage :is(.sa-dot,.state-tag).on {
+    color:var(--accent-soft) !important;
+    background:#afc9f522 !important;
+  }
+  #managePage .td-ptab.on { color:var(--accent-soft) !important; border-color:var(--accent) !important; }
+  #managePage :is(.team-manage-panel,.sf-ico,.ef-ico,.sp-ico,.sub-files,#submitReqBlock,.res-pack + .card) {
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    padding:0 !important;
+  }
+  #managePage .team-manage-table { border:0 !important; border-radius:0 !important; background:none !important; }
+  #managePage .lb-table :is(th,td) { background:transparent !important; border-color:var(--rule) !important; font-size:var(--manage-note); }
+  #managePage .lb-table th { color:var(--ink-mute) !important; font-weight:500; }
+  #managePage .lb-table tr:hover td { background:var(--panel) !important; }
+  #managePage .lb-table .pill:not(.pill-warning,.pill-success,.pill-danger) {
+    background:var(--raised) !important; color:var(--ink-soft) !important; border-color:transparent !important;
+  }
+  #managePage :is(.res-card,.pay-card,.pay-progress) { border-color:var(--rule) !important; background:var(--panel) !important; }
+  #managePage .res-card::before,#managePage .res-card::after { content:none !important; }
+  #managePage .res-card .label { background:none !important; color:var(--ink-mute) !important; padding:0 !important; border:none !important; }
+  #managePage .res-card .title-m { font-size:var(--manage-title) !important; }
+  #managePage .res-card p,#managePage .res-pack + .card ul { font-size:var(--manage-note) !important; }
+  #managePage .res-pack + .card { margin-top:36px !important; }
+  #managePage :is(.sub-drop,.sub-picked,.sub-tree,.mw-rbar,.ef-row,.sp-row) {
+    background:var(--panel) !important; border-color:var(--home-card-edge) !important;
+  }
+  #managePage :is(.ef-size,.sp-size) { color:var(--ink-mute); font-size:13px; }
+  #managePage .sub-drop:is(:hover,.drag) { border-color:var(--accent) !important; }
+  #managePage .sub-field--error .sub-drop { border-color:var(--error) !important; }
+  #managePage .pay-step.is-done .pay-step-dot,#managePage .pay-step.is-current .pay-step-dot {
+    color:var(--accent-soft) !important; background:#233048 !important; border-color:transparent !important;
+  }
+  #managePage .sf-dl svg { stroke:currentColor; }
+  .td-hero-dark .td-hero-cv { transform:none !important; }
+  #trackDetail .td-hero-cv { opacity:.62 !important; }
+  @media (max-width:760px) {
+    .td-hero-dark .td-hero-cv {
+      top:16px !important;
+      right:2% !important;
+      width:min(44%,calc(100% - 223px)) !important;
+      height:128px !important;
+    }
+  }
+  .td-hero-dark .td-hero-actions a.btn.btn-primary {
+    background:#e6e9ef !important;
+    border-color:transparent !important;
+    color:#10151d !important;
+  }
+  .td-hero-dark .td-hero-actions a.btn.btn-primary:hover { background:#fff !important; }
+  .apply-track .tcd-bg,.sa-track .tcd-bg {
+    background:radial-gradient(ellipse 57% 130% at 78% 40%,#103371,transparent 95%),#090e16 !important;
+  }
+  .td-hero-scrim,.at-scrim,.sa-track-scrim {
+    background:linear-gradient(90deg,#080c13e6,#080c1399 44%,#080c130d 82%) !important;
+  }
+  .td-hero-tag,.pill-primary,.team-list .applied-tag,.sa-badge:not(.sa-badge--mem),
+  .apply-notice,.sub-status-banner,.manage-demobar:not(.manage-hero *),
+  .td-subtab.on,.mw-rbar,.sa-demobar,.team-demo-guide,.sub-tag {
+    color:var(--accent) !important;
+    background:var(--vermilion-bg) !important;
+    border-color:var(--accent-line) !important;
+    box-shadow:none !important;
+  }
+  .apply-track { border-color:var(--edge) !important; box-shadow:none !important; }
+  .apply-track.sel { border-color:var(--accent) !important; box-shadow:inset 0 0 0 1px var(--accent) !important; }
+  .checkbox[aria-checked="true"],.switch[aria-checked="true"],.sa-track-skill,.sa-role-k:not(.sa-role-k--mem),
+  .apply-track.sel .at-check,.pay-step:is(.is-current,.is-done) .pay-step-dot,.sa-dot.on {
+    color:white !important;
+    background:var(--action) !important;
+    border-color:var(--accent) !important;
+    box-shadow:none !important;
+  }
+  .td-table-wrap,.lb-table-wrap,.team-list,.table,.sub-drop,.dropzone,.sub-picked,.team-manage-table {
+    background:var(--panel) !important;
+    border-color:var(--edge) !important;
+    box-shadow:none !important;
+  }
+  :is(.lb-table,.td-table,.table) :is(th,td) { border-color:var(--rule) !important; }
+  :is(.lb-table,.td-table,.table) th { background:var(--raised) !important; color:var(--ink-soft) !important; }
+  :is(.lb-table,.td-table,.table) td { background:var(--panel) !important; }
+  :is(.lb-table,.td-table,.table) tr:is(:hover,.team-row-open) td { background:#11284d !important; }
+  .team-member-icon { stroke:var(--accent) !important; }
+  .team-detail { background:var(--raised) !important; }
+  .sf-ico,.ef-ico,.sp-ico {
+    background:#143874 !important;
+    color:var(--accent-soft) !important;
+    box-shadow:none !important;
+  }
+  .team-demo-form :is(input,select,textarea) {
+    background:#090d14 !important;
+    border-color:#394454 !important;
+    color:var(--ink) !important;
+  }
+  .team-demo-form :is(input,textarea)::placeholder { color:var(--ink-faint) !important; }
+  .pay-card .pay-warning { color:var(--warning) !important; }
+  .input.input--error,.sub-field--error .input,.sub-field--error .sub-drop,
+  :is(input,select,textarea)[aria-invalid="true"] { border-color:var(--error) !important; }
+  .input,.dd-trigger,.res-secret,.key-box,.res-card code,.td-code,.sub-tree-pre {
+    background:#090d14 !important;
+    color:var(--ink) !important;
+  }
+  .input:not(.input--error,[aria-invalid="true"],.sub-field--error .input),.dd-trigger,.res-secret,.key-box,.res-card code {
+    border-color:#394454 !important;
+  }
+  .input:not(.input--error,[aria-invalid="true"],.sub-field--error .input):focus,.dd.open .dd-trigger,.sub-drop:hover,.dropzone:hover {
+    border-color:var(--accent) !important;
+    box-shadow:var(--shadow-focus) !important;
+  }
+  .dd-menu,.cfm-box,.team-confirm-dialog,.claim-modal,.claim-toast {
+    background:#121923 !important;
+    border-color:var(--edge) !important;
+    color:var(--ink) !important;
+  }
+  .res-meter { background:var(--edge) !important; }
+  .res-meter > i { background:linear-gradient(90deg,#235ae3,var(--accent)) !important; }
+}
+
+/* 页内导航的外框保持悬浮，只让内层横向滚动。 */
+#sectionNav {
+  top:68px;
+  width:max-content;
+  max-width:calc(100% - 32px);
+  margin:12px auto 0;
+  padding:5px;
+  border-radius:999px;
+  background:rgba(23,26,34,.78) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  backdrop-filter:blur(22px) saturate(125%);
+  border:1px solid rgba(225,234,255,.16) !important;
+  box-shadow:inset 0 1px 0 #ffffff08,0 5px 20px #0003 !important;
+}
+#sectionNav .section-nav-inner {
+  position:relative;
+  max-width:none;
+  height:auto;
+  padding:0;
+  gap:3px;
+  border-radius:inherit;
+  overscroll-behavior-x:contain;
+}
+#sectionNav .section-nav-link {
+  flex:none;
+  height:44px;
+  padding:0 clamp(14px,1.28vw,22px);
+  color:var(--ink-soft);
+  text-shadow:none;
+  font:400 16px var(--font-sans);
+  letter-spacing:.025em;
+  border:0 !important;
+  border-radius:inherit;
+  transition:background-color .2s,color .2s;
+}
+#sectionNav .section-nav-link:hover { color:white; background:#ffffff0c; }
+#sectionNav .section-nav-link.active {
+  background:rgba(185,207,248,.115);
+  color:#91bcff !important;
+}
+@media (max-width:820px) {
+  #app #sectionNav { top:100px; max-width:calc(100% - 24px); padding:4px; }
+  #sectionNav .section-nav-link { height:38px; font-size:14px; padding:0 13px; }
+}

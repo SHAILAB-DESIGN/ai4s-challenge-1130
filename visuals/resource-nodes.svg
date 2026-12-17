@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 276" width="960" height="552" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>赛题数据库与计算节点</title>
+  <defs>
+    <radialGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="floor"><ellipse cx="240" cy="174" rx="246" ry="105" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="60" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0L60 24M0 24L60 0" stroke="#759bd2" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="metal">
+      <stop stop-color="#152238"/>
+      <stop offset=".25" stop-color="#2c456a"/>
+      <stop offset=".58" stop-color="#1a2c49"/>
+      <stop offset="1" stop-color="#0e1727"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".7" y2="1">
+      <stop stop-color="#344e75"/>
+      <stop offset="1" stop-color="#15233b"/>
+    </linearGradient>
+    <g id="disk">
+      <path d="M-72 0v29a72 26 0 0 0 144 0V0" fill="url(#metal)" stroke="#91b3e4" stroke-width="1.45"/>
+      <ellipse rx="72" ry="26" fill="url(#lid)" stroke="#a6caff" stroke-width="1.65"/>
+      <path d="M-72 5a72 26 0 0 0 144 0M-72 24a72 26 0 0 0 144 0" stroke="#83a7da" opacity=".52"/>
+      <path d="M-61 23l2 1m5 2.5 2 1m5 2 2 .7" stroke="#c4e2ff" stroke-width="3"/>
+      <path d="M12 39v4m5-5v4m5-5v4m5-5v4m5-5v4m5-5v4m5-5.5v4m5-5.5v4m5-6v4m5-6v4m5-7v4" stroke="#7394c3" stroke-width="1.5"/>
+    </g>
+    <g id="node">
+      <path d="M-83 0v23l69 28 97-39v-23" fill="#101a2b" stroke="#83a5d6" stroke-width="1.5"/>
+      <path d="M-14 28v23l97-39v-23Z" fill="url(#metal)" stroke="#94b4de" stroke-width="1.5"/>
+      <path d="M-83 0l97-39 69 28-97 39Z" fill="url(#lid)" stroke="#a6caff" stroke-width="1.5"/>
+      <g transform="translate(-14 28) skewY(-22)">
+        <rect x="7" y="6" width="49" height="11" rx="1.5" fill="#131f32" stroke="#7b9cca"/>
+        <path d="M12 11.5h27" stroke="#85abdc" stroke-width="1.6"/>
+        <path d="M70 11.5h1m6 0h1m6 0h1" stroke="#c4e3ff" stroke-width="3.4"/>
+      </g>
+      <path d="M-74 10v8m5-6v8m5-6v8m5-6v8m5-6v8m5-6v8m5-6v8m5-6v8m5-6v8m5-6v8" stroke="#7294c0" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <rect width="480" height="276" fill="url(#grid)" mask="url(#floor)" opacity=".58"/>
+  <g stroke="#8ab7f1" stroke-width="1.45">
+    <path d="M172 169l118-47v-17l40-16 58 23M193 169l110-44v-16l27-11 39 16"/>
+    <path d="M143 177l-36 14 93 37 74-30M158 179l-29 12 71 28 74-30M174 181l-24 10 50 19 74-30"/>
+    <g fill="#bddaff" stroke="none">
+      <circle cx="290" cy="105" r="3"/><circle cx="330" cy="89" r="3"/>
+      <circle cx="107" cy="191" r="3"/><circle cx="200" cy="228" r="3"/><circle cx="200" cy="210" r="3"/>
+    </g>
+  </g>
+  <g transform="translate(150 58)">
+    <use href="#disk" y="74"/>
+    <use href="#disk" y="37"/>
+    <use href="#disk"/>
+    <g stroke="#8db6eb">
+      <ellipse rx="62" ry="21" stroke-dasharray="1 4"/>
+      <ellipse rx="52" ry="17" opacity=".6"/>
+      <ellipse rx="35" ry="11.5" opacity=".65"/>
+      <ellipse rx="19" ry="6.5" fill="#17243b" stroke-width="1.4"/>
+      <path d="M-53 14l36-10m34-8 36-10M-46-15l30 11m32 8 30 11"/>
+    </g>
+  </g>
+  <g transform="translate(329 125)">
+    <use href="#node" y="66"/>
+    <use href="#node" y="33"/>
+    <use href="#node"/>
+    <g transform="matrix(1 -.4 1 .4 0 -5.5)">
+      <rect x="-40" y="-27" width="80" height="54" stroke="#80a1ce"/>
+      <path d="M-34-19h68m-68 5h68m-68 5h68m-68 5h68m-68 5h68m-68 5h68m-68 5h68m-68 5h68m-68 5h68" stroke="#88addc" stroke-width="1.6" opacity=".7"/>
+    </g>
+  </g>
+</svg>

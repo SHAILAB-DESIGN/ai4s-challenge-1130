@@ -784,7 +784,7 @@
     }
     drawMathAnnotation(ctx,w-12,14,'F(λ) / F₀','rgba(161,205,255,.68)','right');
   }
-  const scenes=[renderSynapse,renderNeuroDiffusion,renderCortex,renderPortal,renderSpectrum];
+  const scenes=[renderSynapse,renderNeuroDiffusion,renderCortex,renderSpectrum];
   window.renderEventTrack=function (track,ctx,width,height,time,homeCard) {
     const scene=scenes[track];
     if(!scene||!width||!height)return;

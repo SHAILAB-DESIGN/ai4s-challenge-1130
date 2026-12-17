@@ -18,9 +18,9 @@ scene.dataset.canvasLayers=sharedCanvas?'1':'2';
 if(!ctx||!formulaCtx)return ()=>{};
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let inView=false,disposed=false;
-const TAU=Math.PI*2,FAR=4400,NEAR=75,RANGE=FAR-NEAR,SPEED=180;
+const TAU=Math.PI*2,FAR=4400,NEAR=75,RANGE=FAR-NEAR,SPEED=100;
 const formulas=['∫','∑','π','∞','∂','λ','Δ','θ','∇','φ','√','∀','∈','α','β','ℝ','∫ f(x) dx','eⁱπ + 1 = 0','∇²φ = 0','f(x) = sin x','Ax = b','lim n → ∞','∑ aₙ','∂f / ∂x','x² + y²','P(A | B)','λv = Av','ℒ(θ)','∫₀¹ x² dx','min f(x)','dS / dt','σ²','sin²θ + cos²θ = 1','∮ F · dr','det(A − λI) = 0','∇ · E = ρ/ε₀'];
-const configs=[{glyphs:155,stars:240,rings:18,sides:40,rails:12,steps:24,pixels:1400000,dpr:1.15},{glyphs:125,stars:190,rings:15,sides:32,rails:10,steps:20,pixels:1000000,dpr:1},{glyphs:85,stars:130,rings:12,sides:24,rails:8,steps:16,pixels:700000,dpr:1}];
+const configs=[{glyphs:90,stars:130,rings:18,sides:40,rails:12,steps:24,pixels:1400000,dpr:1.15},{glyphs:70,stars:100,rings:15,sides:32,rails:10,steps:20,pixels:1000000,dpr:1},{glyphs:50,stars:70,rings:12,sides:24,rails:8,steps:16,pixels:700000,dpr:1}];
 let w=0,h=0,dpr=1,formulaDpr=1,time=0,last=0,visible=true,raf=0,travel=0,quality=0,config=configs[0],glyphs=[],stars=[];
 let sampleStart=0,sampleCount=0,cpuSum=0,gapSum=0,slowWindows=0,resizeRaf=0,cpuSamples=[],gapSamples=[],visibleEdges=[0,0,0,0];
 const pointer={x:0,y:0,tx:0,ty:0,active:false},camera={x:0,y:0,f:1};
@@ -45,7 +45,8 @@ const light=document.createElement('canvas');light.width=light.height=64;const l
 let ringTable=[],railTable=[],zTable=[];
 function geometry(){ringTable=Array.from({length:config.sides+1},(_,j)=>{const a=j/config.sides*TAU;return{c:Math.cos(a),s:Math.sin(a),s3:Math.sin(a*3),c3:Math.cos(a*3)};});railTable=Array.from({length:config.rails},(_,j)=>{const a=j/config.rails*TAU;return{a,s3:Math.sin(a*3),c3:Math.cos(a*3)};});zTable=Array.from({length:config.steps+1},(_,i)=>NEAR+Math.pow(i/config.steps,1.3)*RANGE);}
 function particle(i,star){return{a:rand(0,TAU),r:star?rand(100,1700):rand(340,1400),z:rand(NEAR,FAR),s:rand(17,25),alpha:rand(.6,.9),tile:i%formulas.length,ox:0,oy:0,vx:0,vy:0,x:0,y:0,k:1,fade:0};}
-function allocate(){const base=configs[quality];const edgeCount=enhanced?Math.min([48,40,24][quality],w>0&&w<640?16:48):0;
+function peripheralCount(){return enhanced ? (w>0&&w<640 ? 8 : [24,20,12][quality]) : 0;}
+function allocate(){const base=configs[quality];const edgeCount=peripheralCount();
 const baseGlyphs=formulasOnly?Math.round(base.glyphs*.65):base.glyphs;
 config={...base,baseGlyphs,glyphs:baseGlyphs+edgeCount,edgeCount,stars:formulasOnly?0:base.stars};
 if(!formulasOnly)geometry();
@@ -75,7 +76,7 @@ const width=scene.clientWidth,height=scene.clientHeight;
 if(!width||!height)return;
 if(!force&&width===w&&height===h)return;
 w=width;h=height;
-if(enhanced&&config.edgeCount!==Math.min([48,40,24][quality],w<640?16:48))allocate();
+if(config.edgeCount!==peripheralCount())allocate();
 // Keep the source field budget: sharper formulas must not enlarge the mesh canvas.
 const sharedBudgets=formulasOnly?[550000,400000,280000]:[640000,435000,300000];
 const pixelBudget=sharedCanvas?sharedBudgets[quality]:config.pixels;
@@ -117,9 +118,9 @@ ctx.beginPath();for(let i=0;i<config.stars;i++){const p=stars[i];if(p.x<0||p.x>w
 for(let i=0;i<config.stars;i+=9){const p=stars[i];if(p.x<0||p.x>w||p.y<0||p.y>h)continue;glow(p.x,p.y,Math.min(14,2+p.k*3),p.fade*p.alpha*.55);}
 }
 visibleEdges.fill(0);
-for(let i=0;i<config.glyphs;i++){const g=glyphs[i],x=g.x+g.ox,y=g.y+g.oy;if(x<-260||x>w+200||y<-100||y>h+100)continue;const dx=x-pointer.x,dy=y-pointer.y,near=pointer.active?Math.max(0,1-(dx*dx+dy*dy)/36100):0;const alpha=Math.min(1,g.fade*Math.min(.96,.32+g.k*.44)*g.alpha+near*.65);const edge=Math.min(1,Math.hypot((x-w*.5)/(w*.5),(y-h*.45)/(h*.6)));const clarity=enhanced?1.15+edge*.6:1;
+for(let i=0;i<config.glyphs;i++){const g=glyphs[i],x=g.x+g.ox,y=g.y+g.oy;if(x<-260||x>w+200||y<-100||y>h+100)continue;const dx=x-pointer.x,dy=y-pointer.y,near=pointer.active?Math.max(0,1-(dx*dx+dy*dy)/36100):0;const alpha=Math.min(1,g.fade*Math.min(.96,.32+g.k*.44)*g.alpha+near*.25);const edge=Math.min(1,Math.hypot((x-w*.5)/(w*.5),(y-h*.45)/(h*.6)));const clarity=enhanced?1.15+edge*.6:1;
 const central=Math.abs((x-w*.5)/(w*.5))<.43&&y>h*.17&&y<h*.84;
-let focus=enhanced&&central?.42:1;
+let focus=enhanced&&central?.24:1;
 if(sharedCanvas&&w<640){
  const radius=Math.hypot((x/w-.5)/.5,(y/h-.45)/.45);
  focus*=Math.min(1,Math.max(.08,(radius-.42)/.58));
@@ -127,13 +128,13 @@ if(sharedCanvas&&w<640){
 // Keep the light end of the reference gradient clear of decorative glyphs.
 if(formulasOnly)focus*=Math.max(0,Math.min(1,(.96-y/h)/.22));
 if(i>=config.baseGlyphs&&x>0&&x<w&&y>0&&y<h)visibleEdges[g.edge]++;
-symbol(g.tile,x,y,Math.min(enhanced?(w<640?18:24):68,Math.max(enhanced?9:10,g.s*g.k)),Math.min(enhanced?.68:1,alpha*clarity*focus)*(i>=config.baseGlyphs?Math.min(1,Math.max(0,(time-g.bornAt)/.8)):1));}
+symbol(g.tile,x,y,Math.min(enhanced?(w<640?18:24):68,Math.max(enhanced?9:10,g.s*g.k)),Math.min(enhanced?.52:1,alpha*clarity*focus)*(i>=config.baseGlyphs?Math.min(1,Math.max(0,(time-g.bornAt)/.8)):1));}
 if(!formulasOnly){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(-.4+time*.03);ctx.scale(1,.38);ctx.beginPath();for(let i=0;i<5;i++){const q=mod(time*.05+i/5,1),r=18+q*q*112;ctx.moveTo(r,0);ctx.arc(0,0,r,0,TAU);}ctx.strokeStyle='rgba(205,228,245,.085)';ctx.lineWidth=.7;ctx.stroke();ctx.restore();}
 }
 function advance(p,dt){p.z-=dt*SPEED;if(p.z<NEAR){p.z=NEAR+mod(p.z-NEAR,RANGE);p.ox=p.oy=p.vx=p.vy=0;}}
 function update(dt){time+=dt;travel=mod(travel+dt*SPEED,RANGE);if(pointer.active){const smooth=1-Math.exp(-dt*9);pointer.x+=(pointer.tx-pointer.x)*smooth;pointer.y+=(pointer.ty-pointer.y)*smooth;}setCamera();for(let i=0;i<config.stars;i++){advance(stars[i],dt);projectParticle(stars[i]);}
 for(let i=0;i<config.glyphs;i++){const g=glyphs[i];advance(g,dt);projectParticle(g);
-if(i>=config.baseGlyphs&&(g.x<-50||g.x>w+50||g.y<-40||g.y>h+40||g.z>FAR-100)){seedPeripheral(g,i-config.baseGlyphs);projectParticle(g);}if(!pointer.active&&Math.abs(g.ox)+Math.abs(g.oy)+Math.abs(g.vx)+Math.abs(g.vy)<.05){g.ox=g.oy=g.vx=g.vy=0;continue;}const dx=g.x+g.ox-pointer.x,dy=g.y+g.oy-pointer.y,d2=dx*dx+dy*dy;let fx=0,fy=0;if(pointer.active&&d2<36100){const d=Math.sqrt(d2)||1,force=(1-d/190)*290;fx=(dx-dy*.5)/d*force;fy=(dy+dx*.5)/d*force;}g.vx+=(fx-g.ox*5-g.vx*5)*dt;g.vy+=(fy-g.oy*5-g.vy*5)*dt;g.ox+=g.vx*dt;g.oy+=g.vy*dt;}
+if(i>=config.baseGlyphs&&(g.x<-50||g.x>w+50||g.y<-40||g.y>h+40||g.z>FAR-100)){seedPeripheral(g,i-config.baseGlyphs);projectParticle(g);}if(!pointer.active&&Math.abs(g.ox)+Math.abs(g.oy)+Math.abs(g.vx)+Math.abs(g.vy)<.05){g.ox=g.oy=g.vx=g.vy=0;continue;}const dx=g.x+g.ox-pointer.x,dy=g.y+g.oy-pointer.y,d2=dx*dx+dy*dy;let fx=0,fy=0;if(pointer.active&&d2<36100){const d=Math.sqrt(d2)||1,force=(1-d/190)*100;fx=(dx-dy*.5)/d*force;fy=(dy+dx*.5)/d*force;}g.vx+=(fx-g.ox*5-g.vx*5)*dt;g.vy+=(fy-g.oy*5-g.vy*5)*dt;g.ox+=g.vx*dt;g.oy+=g.vy*dt;}
 }
 function frame(now){
  raf=0;

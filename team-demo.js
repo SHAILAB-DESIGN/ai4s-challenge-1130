@@ -6,15 +6,24 @@
  const sandbox=walkthrough||['ready','blank','pending','joined','created'].includes(mode);
  const key='math-team-demo-v1'+(sandbox?'qa-'+mode:'');
  let dialogSequence=0;
- const teamTitle=name=>'<span class="team-name-label"><img class="team-emblem" src="visuals/team-emblem.svg" alt="">'+esc(name)+'</span>';
+ const teamEmblem='<img class="team-emblem" src="visuals/team-emblem.svg" alt="">';
+ const teamOutline='<svg class="team-emblem" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a5 5 0 0 1 3.5 4.8v1"/></svg>';
+ const teamTitle=(name,icon=teamEmblem)=>'<span class="team-name-label">'+icon+esc(name)+'</span>';
  const sampleProfile={name:'程思齐', identity:'技术专家', org:'复旦大学', phone:'000-0000-0002', email:'cheng@example.test', bio:'负责算法设计与实验验证。', tags:'数学推理、算法'};
  const seed=()=>({profile:null,memberOf:null,pendingTrack:null,requests:[],locked:false,teams:[{id:'a',track:0,name:'数学探索队',captain:'示例队长',identity:'技术专家',org:'示例机构',phone:'待队长填写',email:'待队长填写',members:[{name:'示例队长',role:'队长'}]},{id:'b',track:1,name:'量子协作队',captain:'示例队长二',identity:'行业专家',org:'示例机构',phone:'待队长填写',email:'待队长填写',members:[{name:'示例队长二',role:'队长'}]}]});
  let data; try{data=JSON.parse(localStorage.getItem(key))||seed()}catch{data=seed()}
+ // Preserve old local teams while moving the black-hole track into the fourth slot.
+ if(!data.fourTrackMigration){
+   (data.teams||[]).forEach(team=>{ if(team.track===3) team.track=-1; else if(team.track===4) team.track=3; });
+   if(data.pendingTrack===3) data.pendingTrack=-1; else if(data.pendingTrack===4) data.pendingTrack=3;
+   data.fourTrackMigration=true;
+   localStorage.setItem(key,JSON.stringify(data));
+ }
  // Illustrative teams, not actual registrations; generated for the visual prototype.
  const names=['林知远','陈思远','周明哲','李若宁','王景行','张予安','赵子涵','徐嘉禾','沈云舟','许清扬','陆星辰','顾知行','吴承宇','孙明远','何书言','刘安然','杨景和','郑可言'];
  const universities=['复旦大学','上海交通大学','同济大学','浙江大学','上海大学','华东师范大学'];
  data.teams=data.teams||[];
- for(let track=0;track<5;track++){
+ for(let track=0;track<TRACKS.length;track++){
    const existing=data.teams.filter(x=>x.track===track);
    existing.forEach((x,i)=>{if(x.captain.includes('示例')){x.captain=names[(track*3+i)%names.length];x.org=universities[(track+i)%universities.length];if(x.members?.[0])x.members[0].name=x.captain}});
    for(let i=existing.length;i<18;i++){const name=names[(i+track*3)%names.length];data.teams.push({id:`demo-${track}-${i}`,track,name:`${['数智探索','协同求解','创新实践','求真研究','启航'][track]} ${String(i+1).padStart(2,'0')}队`,captain:name,identity:i%2?'行业专家':'技术专家',org:universities[(i+track)%universities.length],phone:'待填写',email:'待填写',members:[{name,role:'队长'}]})}
@@ -317,7 +326,6 @@
    const bar=root.querySelector('.td-pagetabs');
    const detailPanel=root.querySelector('.td-ppanel[data-pt="detail"]');
    if(!bar||!detailPanel)return;
-   detailPanel.innerHTML='<div class="td-modules"><section class="td-mod"><div class="td-mod-title">赛事详情</div><p>赛题详情待公布。</p></section></div>';
    const button=document.createElement('button');
    button.className='td-ptab';
    button.type='button';
@@ -357,7 +365,7 @@
      const members=t.members.filter(m=>m.role!=='队长').map(m=>publicMember(t,m)).join('')
        ||'<span class="team-empty-members">暂无队员</span>';
      return `<tr class="team-main-row${open?' team-row-open':''}">
-       <td class="lb-team">${teamTitle(t.name)} ${badge}</td>
+       <td class="lb-team">${teamTitle(t.name,teamOutline)} ${badge}</td>
        <td>${esc(visibleTeamName(t,t.captain))} ${identityPill(t.identity)}</td>
        <td>${esc(t.org)}</td><td>${t.members.length} / ${teamCapacity} 人</td>
        <td class="team-actions"><div class="team-action-pair"><button type="button" class="btn" data-info="${id}" aria-expanded="${open}" aria-controls="team-detail-${id}">${open?'收起信息':'成员信息'}</button>
